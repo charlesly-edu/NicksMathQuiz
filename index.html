@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nick's Awesome Math Quiz!</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+  <h1>Nick's Awesome Math Quiz!</h1>
+      <p class="subtitle">Fast math practice — Divisors 1 to 9. You have 5 seconds per question.</p>
+
+      <section id="start-screen" class="panel">
+        <label for="numQuestions">How many questions?</label>
+        <select id="numQuestions">
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="30">30</option>
+        </select>
+        <button id="startBtn" class="primary">Start Quiz</button>
+      </section>
+
+      <section id="quiz-screen" class="panel hidden">
+        <div class="status-row">
+          <div id="score">Score: 0</div>
+          <div id="highScore">High score: 0</div>
+        </div>
+
+        <div id="timer">
+          <div id="timer-bar"></div>
+          <div id="timer-text">5</div>
+        </div>
+
+        <div id="question" class="question">—</div>
+
+        <div class="answer-row">
+          <input id="answer" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Your answer" />
+          <button id="submitBtn" class="primary">Submit</button>
+        </div>
+
+        <!-- Touch-friendly 3x3 grid of answers 1..9 -->
+        <div id="choiceGrid" class="panel choice-grid" aria-label="Choose your answer">
+          <button class="choice-btn" data-val="1">1</button>
+          <button class="choice-btn" data-val="2">2</button>
+          <button class="choice-btn" data-val="3">3</button>
+          <button class="choice-btn" data-val="4">4</button>
+          <button class="choice-btn" data-val="5">5</button>
+          <button class="choice-btn" data-val="6">6</button>
+          <button class="choice-btn" data-val="7">7</button>
+          <button class="choice-btn" data-val="8">8</button>
+          <button class="choice-btn" data-val="9">9</button>
+        </div>
+
+        <div id="feedback" class="feedback"></div>
+        <div class="controls">
+          <button id="endBtn" class="secondary">End Quiz</button>
+        </div>
+      </section>
+
+      <section id="end-screen" class="panel hidden">
+        <h2>Quiz finished!</h2>
+        <p id="finalScore">Your score: 0</p>
+        <p id="finalMessage"></p>
+        <div class="controls">
+          <button id="retryBtn" class="primary">Play again</button>
+        </div>
+      </section>
+
+      <footer class="notes">
+        Tips: Use the Enter key to submit. Correct answers increase score. Try to beat your high score!
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

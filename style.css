@@ -1,0 +1,42 @@
+:root{
+  --bg: #f7fbff;
+  --card: #ffffff;
+  --primary: #2b8aef;
+  --accent: #34c759;
+  --danger: #ff6b6b;
+  --muted: #6b7280;
+}
+*{box-sizing:border-box}
+body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); margin:0; color:#0b1220}
+.container{max-width:560px;margin:28px auto;padding:20px}
+h1{font-size:2rem;margin:0 0 6px}
+.subtitle{color:var(--muted);margin:0 0 18px}
+.panel{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(11,18,32,0.06)}
+.hidden{display:none}
+label{display:block;margin-bottom:8px;font-weight:600}
+select,input{font-size:1.1rem;padding:10px;border-radius:8px;border:1px solid #e6eef9;width:100%;}
+.answer-row{display:flex;gap:10px;margin-top:14px}
+input#answer{flex:1;text-align:center;font-weight:700;font-size:1.8rem}
+button{padding:10px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+.primary{background:var(--primary);color:white}
+.secondary{background:#eef3ff;color:var(--primary);font-weight:700}
+.status-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700}
+.question{font-size:2.4rem;text-align:center;padding:16px;border-radius:10px;background:linear-gradient(90deg,#fff,#f7fbff);margin-top:8px}
+.feedback{min-height:36px;margin-top:10px;text-align:center;font-weight:700}
+.controls{display:flex;gap:10px;justify-content:center;margin-top:12px}
+#timer{position:relative;height:36px;border-radius:8px;background:#e9f2ff;overflow:hidden;margin:10px 0}
+#timer-bar{position:absolute;left:0;top:0;height:100%;width:100%;background:linear-gradient(90deg,var(--accent),var(--primary));transform-origin:left;transform:scaleX(1)}
+#timer-text{position:relative;z-index:2;text-align:center;font-weight:800;color:#062a3b}
+.notes{color:var(--muted);font-size:0.9rem;margin-top:12px;text-align:center}
+@media (max-width:480px){.container{padding:12px}h1{font-size:1.6rem}.question{font-size:1.6rem}input#answer{font-size:1.4rem}}
+
+/* Choice grid for touch screens */
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;padding:12px}
+.choice-btn{font-size:1.4rem;padding:14px;border-radius:10px;background:#fff;border:1px solid #e6eef9;cursor:pointer;font-weight:800}
+.choice-btn:active{transform:translateY(1px);}
+.choice-btn:hover{box-shadow:0 6px 12px rgba(11,18,32,0.06)}
+
+@media (max-width:480px){
+  .choice-btn{font-size:1.6rem;padding:16px}
+  input#answer{display:none} /* prefer touch buttons on small screens */
+}
